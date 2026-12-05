@@ -256,6 +256,22 @@ def repository_values(value: object) -> list[str]:
     return []
 
 
+def fixture_git_env() -> dict[str, str]:
+    env = {**os.environ, "GIT_AUTHOR_NAME": "Fixture", "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
+           "GIT_COMMITTER_NAME": "Fixture", "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
+           "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1"}
+    env.pop("GIT_ALTERNATE_OBJECT_DIRECTORIES", None)
+    # Fetch and commit start detached auto-maintenance (gc/repack) that can still be writing a
+    # fixture object store when its temporary directory is removed. The environment form also
+    # reaches git children of extracted workflow scripts.
+    count = int(env.get("GIT_CONFIG_COUNT") or "0")
+    for offset, (key, value) in enumerate((("maintenance.auto", "false"), ("gc.auto", "0"))):
+        env[f"GIT_CONFIG_KEY_{count + offset}"] = key
+        env[f"GIT_CONFIG_VALUE_{count + offset}"] = value
+    env["GIT_CONFIG_COUNT"] = str(count + 2)
+    return env
+
+
 class PackageTests(unittest.TestCase):
     def test_marketplace_and_plugin_manifests_are_consistent(self) -> None:
         marketplace = json.loads(
@@ -489,10 +505,7 @@ class PackageTests(unittest.TestCase):
 
     def test_reviewed_provenance_policy_rejects_unapproved_pr_snapshot(self) -> None:
         original = json.loads((PLUGIN / "provenance.json").read_text())
-        env = {**os.environ, "GIT_AUTHOR_NAME": "Fixture", "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
-               "GIT_COMMITTER_NAME": "Fixture", "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
-               "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1"}
-        env.pop("GIT_ALTERNATE_OBJECT_DIRECTORIES", None)
+        env = fixture_git_env()
 
         def git(directory: Path, *args: str) -> str:
             return subprocess.check_output(["git", *args], cwd=directory, env=env,
@@ -602,10 +615,7 @@ class PackageTests(unittest.TestCase):
         provenance = json.loads((PLUGIN / "provenance.json").read_text())
         source = provenance["local_authored_updates"][0]["revision"]
         baseline = provenance["local_authored_updates"][0]["baseline"]["revision"]
-        env = {**os.environ, "GIT_AUTHOR_NAME": "Fixture", "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
-               "GIT_COMMITTER_NAME": "Fixture", "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
-               "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1"}
-        env.pop("GIT_ALTERNATE_OBJECT_DIRECTORIES", None)
+        env = fixture_git_env()
 
         def git(directory: Path, *args: str) -> str:
             return subprocess.check_output(["git", *args], cwd=directory, env=env,
