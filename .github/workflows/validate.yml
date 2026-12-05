@@ -94,7 +94,7 @@ jobs:
                       subprocess.run(git + ['init', '--bare', temporary],
                                      env=verify_env, check=True, timeout=30)
                       isolated = git + ['--git-dir', temporary]
-                      subprocess.run(isolated + ['fetch', '--depth=1', '--no-tags', '--no-write-fetch-head', remote, revision],
+                      subprocess.run(isolated + ['fetch', '--no-auto-maintenance', '--depth=1', '--no-tags', '--no-write-fetch-head', remote, revision],
                                      env=verify_env, check=True, timeout=120)
                       kind = subprocess.check_output(isolated + ['cat-file', '-t', revision],
                                                      env=verify_env, timeout=30)

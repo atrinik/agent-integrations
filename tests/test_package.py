@@ -262,8 +262,9 @@ def fixture_git_env() -> dict[str, str]:
            "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1"}
     env.pop("GIT_ALTERNATE_OBJECT_DIRECTORIES", None)
     # Fetch and commit start detached auto-maintenance (gc/repack) that can still be writing a
-    # fixture object store when its temporary directory is removed. The environment form also
-    # reaches git children of extracted workflow scripts.
+    # fixture object store when its temporary directory is removed. The extracted workflow
+    # script drops GIT_* variables for its own fetch, so that fetch passes
+    # --no-auto-maintenance itself.
     count = int(env.get("GIT_CONFIG_COUNT") or "0")
     for offset, (key, value) in enumerate((("maintenance.auto", "false"), ("gc.auto", "0"))):
         env[f"GIT_CONFIG_KEY_{count + offset}"] = key
