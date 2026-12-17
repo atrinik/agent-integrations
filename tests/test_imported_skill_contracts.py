@@ -62,7 +62,8 @@ class ImportedSkillContractTests(unittest.TestCase):
                 "never edit, recreate, or create a PR against the former `1.x` line",
                 "Classic-target artifact generated from it",
                 "python3 tools/validate.py",
-                "use `classic-runtime`",
+                "live Classic checks of an unreleased content change are not supported",
+                "verify live behavior with `classic-runtime`",
             }:
                 with self.subTest(marker=marker):
                     self.assertIn(marker, content)

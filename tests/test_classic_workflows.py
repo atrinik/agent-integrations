@@ -38,7 +38,7 @@ def logical_lines(block):
 def command_blocks(skill, state="build/run-local-states/task-a"):
     source = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
     return [logical_lines(block.replace("STATE", state))
-            for block in re.findall(r"```sh\n(.*?)```", source, flags=re.S)]
+            for block in re.findall(r"```(?:sh|bash)\n(.*?)```", source, flags=re.S)]
 
 
 def run_local_parser():
@@ -73,8 +73,8 @@ class SyntheticRunLocal:
     def start(self, command, owner):
         self.calls.append(command)
         if command[:1] == ["docker"]:
-            if command != ["docker", "ps", "--filter", "name=atrinik-run-local"]:
-                raise ValueError("only the run-local container listing is published")
+            if command != ["docker", "ps", "--filter", "name=atrinik-run-local-.*-PID"]:
+                raise ValueError("only this run's container listing is published")
             return sorted(self.active.values())
         if command[:1] != ["tools/dev/run-local"]:
             raise ValueError("unsupported command in published example")
@@ -151,6 +151,9 @@ class SyntheticClassicBuild:
     def docker(self, command):
         if command[:3] != ["docker", "run", "--rm"] or "--user" not in command:
             raise ValueError("builds run as the caller in a disposable container")
+        for flag, value in (("--volume", "$PWD:/workspace"), ("--workdir", "/workspace")):
+            if flag not in command or command[command.index(flag) + 1] != value:
+                raise ValueError("the checkout must be mounted and used at /workspace")
         if "$IMAGE" not in command or "IMAGE" not in self.variables:
             raise ValueError("image variable missing")
         inner = command[command.index("$IMAGE") + 1:]
@@ -238,7 +241,7 @@ class ClassicWorkflowTests(unittest.TestCase):
         self.assertTrue(any(run.offline and run.extra for run in runs))
         self.assertTrue(any(run.no_build and run.exit_after for run in runs))
         self.assertFalse(endpoint.active)
-        self.assertEqual(endpoint.calls[-1], ["docker", "ps", "--filter", "name=atrinik-run-local"])
+        self.assertEqual(endpoint.calls[-1], ["docker", "ps", "--filter", "name=atrinik-run-local-.*-PID"])
 
     def test_concurrent_tasks_use_disjoint_state_directories(self):
         endpoint = SyntheticRunLocal()

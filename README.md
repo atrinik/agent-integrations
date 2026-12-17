@@ -54,7 +54,7 @@ Invoking one of those names no longer finds a skill.
 
 The Atrinik MCP implementation and configuration live in
 [`atrinik/mcp`](https://github.com/atrinik/mcp). This plugin contains
-skills and public reference documents only. It does not contain, launch,
+skills and their references only. It does not contain, launch,
 install, authenticate, or configure an MCP server. Configure an existing
 Atrinik MCP service separately when you want source navigation tools; the
 skills continue to work without it.

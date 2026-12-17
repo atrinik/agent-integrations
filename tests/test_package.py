@@ -37,8 +37,17 @@ CLASSIC_SKILLS = {
     "classic-runtime",
 }
 IMPORTED_SKILLS = EXPECTED_SKILLS - CLASSIC_SKILLS
-MAX_IMPORTED_CATALOG_BYTES = 2_250
-MAX_IMPORTED_SKILL_BYTES = 62_500
+# Sized for the nine 2.0.0 skills with about 25% headroom.
+MAX_IMPORTED_CATALOG_BYTES = 1_300
+MAX_IMPORTED_SKILL_BYTES = 25_000
+MAX_CLASSIC_SKILL_BYTES = 24_000
+RETIRED_DOCUMENTS = {
+    "docs/COORDINATOR_AUTH.md",
+    "docs/LINUX_EXECUTION.md",
+    "docs/RUNTIME_HANDOFF.md",
+    "docs/SOURCE_DELIVERY.md",
+    "docs/WINDOWS_GPU_PREFLIGHT.md",
+}
 LINK = re.compile(r"\[[^]]+\]\(([^)]+)\)")
 WRAPPER = "https://github.com/atrinik/atrinik.git"
 CLASSIC = "https://github.com/atrinik/classic.git"
@@ -92,20 +101,24 @@ def validate_provenance(provenance: dict) -> None:
     retired = record.get("retired", {})
     if retired.get("plugin_version") != "2.0.0" or not str(retired.get("reason", "")).strip():
         raise ValueError("Missing retirement record")
-    retired_skills = set()
+    retired_skills, retired_documents = set(), set()
     for entry in retired.get("entries", []):
         source = entry.get("source_path", "")
         if source.startswith(".agents/skills/"):
             if set(entry) != {"source_path", "tree"} or not is_sha(entry["tree"]):
                 raise ValueError("Unexpected retired skill record")
-            retired_skills.add(source.removeprefix(".agents/skills/"))
+            seen, name = retired_skills, source.removeprefix(".agents/skills/")
         elif source.startswith("docs/"):
             if set(entry) != {"source_path", "blob"} or not is_sha(entry["blob"]):
                 raise ValueError("Unexpected retired document record")
+            seen, name = retired_documents, source
         else:
             raise ValueError("Unexpected retired path")
-    if retired_skills != RETIRED_SKILLS:
-        raise ValueError("Retired skill records differ from the retired set")
+        if name in seen:
+            raise ValueError("Duplicate retired record")
+        seen.add(name)
+    if retired_skills != RETIRED_SKILLS or retired_documents != RETIRED_DOCUMENTS:
+        raise ValueError("Retired records differ from the retired set")
     if not record.get("migration_edits"):
         raise ValueError("Missing migration edits")
     originals = provenance["original_work"]
@@ -122,17 +135,29 @@ def validate_provenance(provenance: dict) -> None:
             if (observation.get("repository") not in {WRAPPER, CLASSIC}
                     or not is_sha(observation.get("revision")) or not observation.get("paths")):
                 raise ValueError("Unexpected interface observation")
+    if not provenance["local_changes"]:
+        raise ValueError("Missing local changes")
     for change in provenance["local_changes"]:
-        paths = change.get("paths", [])
+        paths, removed = change.get("paths", []), set(change.get("removed_paths", []))
         if not paths or not str(change.get("summary", "")).strip():
             raise ValueError("Incomplete local change")
         if ("revision" in change) == ("plugin_version" in change):
             raise ValueError("Local change needs exactly one of revision or plugin_version")
         if "revision" in change and not is_sha(change["revision"]):
             raise ValueError("Local change revision must be a full commit ID")
-        for path in paths:
+        if "baseline" in change and not is_sha(change["baseline"]):
+            raise ValueError("Local change baseline must be a full commit ID")
+        for path in [*paths, *removed]:
             if not path.startswith(PLUGIN_PREFIX) or ".." in Path(path).parts:
                 raise ValueError("Local change path outside the package")
+        # Only the newest change describes the current tree; older ones are history.
+        if change is provenance["local_changes"][-1]:
+            for path in paths:
+                if not (ROOT / path).is_file():
+                    raise ValueError("Local change path missing from the package")
+            for path in removed:
+                if (ROOT / path).exists():
+                    raise ValueError("Removed path still in the package")
 
 
 def frontmatter(path: Path) -> dict[str, str]:
@@ -224,6 +249,9 @@ class PackageTests(unittest.TestCase):
             MAX_IMPORTED_SKILL_BYTES,
             f"imported SKILL.md bodies are {skill_bytes} bytes",
         )
+        classic_bytes = sum(len((SKILLS / name / "SKILL.md").read_bytes()) for name in CLASSIC_SKILLS)
+        self.assertLessEqual(classic_bytes, MAX_CLASSIC_SKILL_BYTES,
+                             f"Classic SKILL.md bodies are {classic_bytes} bytes")
 
     def test_canonical_package_has_no_private_runtime_payload(self) -> None:
         self.assertFalse((PLUGIN / "server").exists())
@@ -281,6 +309,14 @@ class PackageTests(unittest.TestCase):
             "outside destination": lambda p: imported(p)["skills"][0].update(destination_path="../foreign"),
             "missing retirement": lambda p: imported(p).pop("retired"),
             "missing retired skill": lambda p: imported(p)["retired"]["entries"].pop(0),
+            "missing retired document": lambda p: imported(p)["retired"]["entries"].pop(),
+            "duplicate retired entry": lambda p: imported(p)["retired"]["entries"].append(
+                copy.deepcopy(imported(p)["retired"]["entries"][0])),
+            "no local changes": lambda p: p.update(local_changes=[]),
+            "current change names a missing path": lambda p: p["local_changes"][-1]["paths"].append(
+                PLUGIN_PREFIX + "skills/missing/SKILL.md"),
+            "current change removed a shipped path": lambda p: p["local_changes"][-1]["removed_paths"].append(
+                PLUGIN_PREFIX + "skills/classic-runtime/SKILL.md"),
             "unknown retired path": lambda p: imported(p)["retired"]["entries"].append(
                 {"source_path": "tools/foreign.py", "blob": "0" * 40}),
             "missing migration edits": lambda p: imported(p).update(migration_edits=[]),

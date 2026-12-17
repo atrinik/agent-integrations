@@ -77,7 +77,7 @@ preset configures protocol and libatrinik once and links server and client to
 them, so one build covers a shared API's consumers. Classic's `README.md`
 (Building) is authoritative if it differs from this recipe:
 
-```sh
+```bash
 python3 client/tools/dependencies.py sync --root client
 python3 server/tools/dependencies.py sync --root server
 IMAGE="$(sed -n 's/^  CLASSIC_LINUX_IMAGE: //p' .github/workflows/check.yml)"

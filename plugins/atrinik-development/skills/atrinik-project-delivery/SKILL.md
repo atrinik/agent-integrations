@@ -26,11 +26,13 @@ dependencies, existing work, and granted external operations. Reconcile native
 issue relationships and prose. Mark foreign or uncertain work as external; do
 not assign it to a new writer.
 
-Keep a compact private milestone plan built from live Git and PR evidence:
-goal and acceptance, completed artifacts and the revision/environment where
-their evidence is valid, remaining dependencies, exact repository/worktree/path
-ownership, authority limits, and the next runnable action. The plan grants no
-Git worktree reuse or external authority.
+Keep a compact, durable milestone plan built from live Git and PR evidence,
+somewhere a resumed session can read it (a file or issue comment the owner
+chooses; never one that exposes credentials): goal and acceptance, completed
+artifacts and the revision/environment where their evidence is valid,
+remaining dependencies, exact repository/worktree/path ownership, authority
+limits, and the next runnable action. The plan grants no Git worktree reuse or
+external authority.
 
 Expose all ready, disjoint work up to actual runtime capacity. Keep model-worker
 capacity separate from CPU/GPU/build limits, dependencies, file ownership, and
@@ -67,7 +69,7 @@ Treat worker output as provisional. Route findings to the owning worker, then
 run integrated validation and an independent final review. Readiness is not
 merge or deployment authority.
 
-At every milestone, update the plan with:
+At every milestone, leave the durable plan with:
 
 - goal and acceptance;
 - completed artifacts and valid evidence, including revision/environment;

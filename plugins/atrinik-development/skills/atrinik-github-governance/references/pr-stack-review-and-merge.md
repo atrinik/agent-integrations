@@ -92,8 +92,8 @@ workflow's existing ignored report or a new ignored review report.
   non-trivial work, use independent fresh-context passes from raw issues and
   diffs.
 - Report findings without mutation for review-only requests. When separately
-  authorized to fix, fix every actionable finding through its owning delivery
-  workflow, validate, and repeat both incremental and cumulative review at the
+  authorized to fix, fix every actionable finding through the owning
+  repository's normal pull-request workflow, validate, and repeat both incremental and cumulative review at the
   final heads.
 
 Any push, rebase, retarget, membership change, lower-layer merge, or changed
@@ -125,7 +125,7 @@ cleanup under this authority.
 
 ## Execute the guarded native atomic operation
 
-Verify the adopted workspace coordinates with `gh --version` and
+Verify the pinned tool versions with `gh --version` and
 `gh stack --version`: GitHub CLI 2.97.0 and `github/gh-stack` v0.1.0. Do not
 install or upgrade tooling incidentally. An absent, unpinned, or unexpected
 version blocks mutation.
@@ -223,7 +223,7 @@ On failure or inconsistent state, stop with the exact observed request, stack,
 PR, and branch coordinates; never blindly resubmit.
 
 Keep worktrees and ignored reports while any PR remains. Local branch,
-worktree, profile, or report cleanup is a separate preview-first request.
+worktree, or report cleanup is a separate preview-first request.
 
 ## Read-only forward fixture
 

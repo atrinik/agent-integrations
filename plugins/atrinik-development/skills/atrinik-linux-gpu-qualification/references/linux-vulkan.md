@@ -21,8 +21,8 @@ report (it launches nothing and picks no default render device):
 python3 tools/ci/linux_platform.py --desktop x11 --gpu mesa --render-device /dev/dri/renderD128
 ```
 
-Record the GPU and build roots as shared resources in the project's milestone
-plan before the GPU or build operation. Do not invent a local lock file or
+Record the GPU and build roots as shared resources in the task's plan or
+handoff before the GPU or build operation. Do not invent a local lock file or
 borrow a CPU-build recipe as a GPU reservation.
 
 Confirm `cmake`, Ninja, Python 3, the candidate's required development libraries,

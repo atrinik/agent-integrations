@@ -43,8 +43,10 @@ State a real missing prerequisite and continue unaffected checks; never present
 an unobserved behavior as passing.
 
 Give each task its own state directory, distinct from concurrent work, and pass
-it with `--state`. run-local allows one run per state directory at a time and
-refuses a second one. Replace `STATE` in the examples with that directory, for
+it with `--state`. run-local locks each state directory (per preset) for the
+whole run, but only after its build step; a second concurrent run in the same
+worktree must use `--no-build` so it does not rebuild binaries the first run
+is executing. Replace `STATE` in the examples with that directory, for
 example `build/run-local-states/my-task`; never point it at the checkout or your
 home directory.
 
@@ -61,10 +63,17 @@ tools/dev/run-local --state STATE --server-only
 
 run-local prints the server address and certificate fingerprint, the state
 directory, and the log directory (`build/integrated-linux-debug/run-local/<state
-label>/logs`, with `server.log` and `client.log`). Closing the client window or
-pressing Ctrl-C stops both; when the client exits, the server stops too. A
-nonzero exit names the failed container: read its log, do not claim a failed
-start succeeded, and do not proceed past a failed prerequisite.
+label>/logs`, with `server.log` and `client.log`). When the client exits, the
+server stops too. Exit status 0 is a clean stop; 1 names the containers that
+failed (read their logs); 2 prints `run-local: <reason>` for a failed build,
+missing build, or server that never became ready; 130 follows an interrupt. Do
+not claim a failed start succeeded or proceed past a failed prerequisite.
+
+Without a terminal you cannot close the client window or press Ctrl-C. Prefer
+`--exit-after` for bounded checks. Otherwise start run-local in the background,
+note its process ID, and stop it with SIGTERM (or SIGINT) to that PID: run-local
+then stops every container it started. Never stop it with SIGKILL or
+`docker stop`, which leave or kill containers outside its cleanup.
 
 For a bounded smoke run against an existing build, reuse it and stop after a
 fixed time:
@@ -74,7 +83,9 @@ tools/dev/run-local --state STATE --no-build --exit-after 60 --gpu mesa --render
 ```
 
 For the server's offline modes, which open no listener, pass server arguments
-after `--`; it runs once in the foreground and starts no client:
+after `--`; it runs once in the foreground, starts no client, prints the
+server output to its own stdout instead of `server.log`, and exits with the
+server's status:
 
 ```sh
 tools/dev/run-local --state STATE --offline -- --content_benchmark=/maps/a
@@ -97,10 +108,11 @@ server or treat temporary asset staging as permanent player/runtime storage.
 State persists between runs. Delete a state directory only when it is this
 task's own and a fresh fixture is needed; shared or uncertain ownership is a
 reason to leave it intact and report it. End every run even after a failed
-feature check, and confirm no container you started is still running:
+feature check, and confirm no container you started is still running. Container
+names end in run-local's process ID, so filter on your own (replace `PID`):
 
 ```sh
-docker ps --filter name=atrinik-run-local
+docker ps --filter name=atrinik-run-local-.*-PID
 ```
 
 ## Deliver reproducible evidence

@@ -34,6 +34,9 @@ python3 tools/validate.py
 git diff --check
 ```
 
-Run focused or read-only world audits only when relevant. For live Classic
-behavior, point a Classic worktree's runtime at this content checkout and use
+Run focused or read-only world audits only when relevant. `classic-runtime`
+runs the content release locked by Classic's dependency sync, not a content
+checkout, so live Classic checks of an unreleased content change are not
+supported: do not hand-edit Classic's synced runtime content to fake one.
+After a content release and a Classic lock update, verify live behavior with
 `classic-runtime`.

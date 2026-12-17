@@ -73,7 +73,7 @@ From the Classic root, check the generated bindings and the protocol module on
 its own (the CMake steps run in the pinned `classic-build` image named by
 `CLASSIC_LINUX_IMAGE` in `.github/workflows/check.yml`):
 
-```sh
+```bash
 IMAGE="$(sed -n 's/^  CLASSIC_LINUX_IMAGE: //p' .github/workflows/check.yml)"
 CLASSIC_BUILD=(docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp/home --volume "$PWD:/workspace" --workdir /workspace "$IMAGE")
 python3 protocol/tools/generate.py --check
