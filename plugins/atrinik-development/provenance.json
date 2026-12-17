@@ -151,7 +151,7 @@
         },
         {
           "repository": "https://github.com/atrinik/classic.git",
-          "revision": "68e81abd6558e043191c0f0ed55aa4cece6c3bec",
+          "revision": "87bb53867ba6d61bd1c19365dc71777089073a6c",
           "paths": [
             "README.md",
             "tools/dev/run-local",
@@ -207,7 +207,7 @@
         },
         {
           "repository": "https://github.com/atrinik/classic.git",
-          "revision": "68e81abd6558e043191c0f0ed55aa4cece6c3bec",
+          "revision": "87bb53867ba6d61bd1c19365dc71777089073a6c",
           "paths": [
             "README.md",
             "tools/dev/run-local",
@@ -263,7 +263,7 @@
         },
         {
           "repository": "https://github.com/atrinik/classic.git",
-          "revision": "68e81abd6558e043191c0f0ed55aa4cece6c3bec",
+          "revision": "87bb53867ba6d61bd1c19365dc71777089073a6c",
           "paths": [
             "README.md",
             "tools/dev/run-local",
