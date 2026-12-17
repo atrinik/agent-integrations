@@ -30,8 +30,8 @@ Earlier releases pinned individual locally edited files to reviewed commits
 and had CI fetch those commits to verify the bytes. Plugin 2.0.0 replaced that
 with a static record: `local_changes` lists each later local change with its
 commit (or, for this release, its plugin version), the paths it touched or
-removed, and a
-summary. Git history remains the authoritative record of every edit.
+removed, and a summary. Git history remains the authoritative record of every
+edit.
 
 Package validation checks the record against the package offline: the
 imported and retired skill sets, the MIT license blob, the Classic interface
