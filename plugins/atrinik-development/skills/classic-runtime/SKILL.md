@@ -45,10 +45,10 @@ an unobserved behavior as passing.
 Give each task its own state directory, distinct from concurrent work, and pass
 it with `--state`. run-local locks the state directory for the whole run,
 across presets, before it builds, so a second run on the same state fails at
-once with status 2. The build itself is shared per preset: a second
-concurrent run of the same preset in the same worktree must use `--no-build`,
-started after the first run reports its server, so neither rebuilds binaries
-the other is executing. Replace `STATE` in the examples with that directory, for
+once with status 2. A build also syncs dependencies and prepares shaders in
+inputs every preset of the worktree shares, so build in one run at a time: a
+second concurrent run in the same worktree must use `--no-build` on an
+already-built preset, started after the first run reports its server. Replace `STATE` in the examples with that directory, for
 example `build/run-local-states/my-task`; never point it at the checkout or your
 home directory.
 
@@ -64,7 +64,7 @@ tools/dev/run-local --state STATE --server-only
 ```
 
 run-local prints the server address and certificate fingerprint, the state
-directory, and the log directory (`build/integrated-linux-debug/run-local/<state
+directory, and the log directory (`build/integrated-<preset>/run-local/<state
 label>/logs`, with `server.log` and `client.log`). When the client exits, the
 server stops too. Exit status 0 is a clean stop; 1 names the containers that
 failed (read their logs); 2 prints `run-local: <reason>` for a failed build,
