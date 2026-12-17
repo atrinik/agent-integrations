@@ -7,24 +7,23 @@ revision rather than this reference.
 ## Prerequisites and reservation
 
 Record `CLASSIC_ROOT`, the exact candidate ref, the resolved 40-character commit,
-and clean porcelain status. Verify that the coordinator has assigned an actual
+and clean porcelain status. Verify that the owner has assigned an actual
 Linux Vulkan `reference` or `minimum` GPU coordinate, visible headful display,
 exclusive or otherwise conflict-free time window, writable qualification build
 root, and named owner. Do not start the build while any coordinate is missing or
 the reservation is stale.
 
-From the wrapper worktree, inspect the selected build environment without
-claiming authority from the report:
+From the candidate worktree, print the Docker desktop and GPU arguments the
+qualification containers would use, without claiming authority from the
+report (it launches nothing and picks no default render device):
 
 ```sh
-python3 -m atrinik_workspace.linux_platform
+python3 tools/ci/linux_platform.py --desktop x11 --gpu mesa --render-device /dev/dri/renderD128
 ```
 
-Use the applicable live resource protocol before the GPU/build operation. For a
-new source-only project leaf, the coordinator records the GPU and build roots as
-shared resources in its milestone plan. An already-bound delivery retains its
-existing worktree, context, ledger, CAS, and lease checks. Do not invent a local
-lock file or borrow a CPU-worker recipe as a GPU reservation.
+Record the GPU and build roots as shared resources in the project's milestone
+plan before the GPU or build operation. Do not invent a local lock file or
+borrow a CPU-build recipe as a GPU reservation.
 
 Confirm `cmake`, Ninja, Python 3, the candidate's required development libraries,
 a visible SDL-compatible display, and a Vulkan loader/device are present. The
@@ -248,4 +247,4 @@ Acceptance requires the stress verifier plus collection and closure validation
 for lifecycle and production fixtures. Archive or upload artifacts only through
 the already authorized delivery or workflow. Release only the exact owned
 reservation according to its protocol; do not stop another process, erase build
-state, prune caches, or run wrapper cleanup as an implicit final step.
+state, prune caches, or run other cleanup as an implicit final step.

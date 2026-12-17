@@ -36,10 +36,24 @@ the intended installation. Removing the retired installation only updates
 local Codex configuration; it does not import or expose history from the
 deleted private repository that formerly used this repository name.
 
+## Skills
+
+`atrinik-development` 2.0.0 ships nine skills: content, protocol, GitHub
+governance, guidance maintenance, project delivery, Linux GPU qualification,
+and the Classic native, protocol and runtime workflows. Each repository is
+built directly: Classic with its CMake presets in the pinned `classic-build`
+container and `tools/dev/run-local` for a local server and client.
+
+Version 2.0.0 retired the skills that only taught the `./atrinik` workspace
+CLI, which is no longer maintained: `atrinik-multi-repo-workspace`,
+`atrinik-issue-delivery`, `atrinik-program-delivery`, `atrinik-server-runtime`,
+`atrinik-test-scenario` and `atrinik-c-change` (use `classic-native-change`).
+Invoking one of those names no longer finds a skill.
+
 ## Atrinik MCP is separate
 
-The Atrinik MCP implementation and configuration remain in
-[`atrinik/atrinik`](https://github.com/atrinik/atrinik). This plugin contains
+The Atrinik MCP implementation and configuration live in
+[`atrinik/mcp`](https://github.com/atrinik/mcp). This plugin contains
 skills and public reference documents only. It does not contain, launch,
 install, authenticate, or configure an MCP server. Configure an existing
 Atrinik MCP service separately when you want source navigation tools; the

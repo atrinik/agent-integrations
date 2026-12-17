@@ -6,12 +6,12 @@ repository, native PR stack or top pull request, entire PR stack or through-PR
 portion, and any human or issue-closing gate. Requests to finish, deliver, make
 ready, or review never authorize a merge.
 
-Merge-ready handoffs from issue or program delivery are inputs to this phase,
+Merge-ready handoffs from earlier delivery work are inputs to this phase,
 never inherited merge authority.
 
 Native PR stacks are same-repository linear dependency chains. Keep
-cross-repository or release-line programs under `atrinik-program-delivery`, and
-keep independent pull requests independent.
+cross-repository or release-line programs out of a native stack, and keep
+independent pull requests independent.
 
 ## Contents
 
@@ -82,14 +82,13 @@ workflow's existing ignored report or a new ignored review report.
 - Review the trunk-to-selected-top cumulative diff and resulting tree for
   integration defects, duplicated or contradictory changes, ordering
   assumptions, schemas, ledgers, release inputs, and issue closure.
-- Apply the issue-delivery
-  [deep-review checklist](../../atrinik-issue-delivery/references/deep-review-checklist.md)
-  to implementation layers and the program-delivery
-  [integration checklist](../../atrinik-program-delivery/references/program-review-checklist.md)
-  to the cumulative result. In every standalone PR stack review phase, reuse
-  only their review categories and prompts: this contract overrides the
-  deep-review checklist's report-instantiation and evidence-persistence
-  prerequisites. Keep that evidence in memory and the response. For
+- For each implementation layer, check acceptance behavior, regressions,
+  callers, tests, generated outputs, and the failure-path, compatibility,
+  security, concurrency, and performance concerns the change makes relevant.
+  For the cumulative result, check cross-layer interactions that no single
+  layer diff can prove. A blocker needs a concrete failure, unmet acceptance
+  criterion, or violated contract, with location, impact, and evidence. Keep
+  that evidence in memory and the response. For
   non-trivial work, use independent fresh-context passes from raw issues and
   diffs.
 - Report findings without mutation for review-only requests. When separately

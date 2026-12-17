@@ -8,9 +8,8 @@ description: Change Classic Atrinik command identities or packet contracts with 
 A wire change spans more than its declaration. Start with the exact producer,
 receiver, and connection state that use the bytes. Follow the current Classic
 root and `protocol/` guides, plus the guides of affected client, server, or library
-code. Use one owned Classic monorepo worktree and a full isolated profile derived
-from `classic`, as described in
-[classic-native-change](../classic-native-change/SKILL.md).
+code. Use one owned `classic` worktree with its own build directory, as
+described in [classic-native-change](../classic-native-change/SKILL.md).
 
 Prefer a connected `atrinik` MCP for bounded discovery with an explicit Classic
 profile and component. Read resource results, check their source commit against
@@ -70,29 +69,26 @@ wrong order, unknown commands, malformed values, and incompatible versions where
 the affected contract admits them. Check encode/decode round trips and reconnect
 state reset. Include a receiver-side test that failed parsing leaves state intact.
 
-From the Classic root:
+From the Classic root, check the generated bindings and the protocol module on
+its own (the CMake steps run in the pinned `classic-build` image named by
+`CLASSIC_LINUX_IMAGE` in `.github/workflows/check.yml`):
 
 ```sh
+IMAGE="$(sed -n 's/^  CLASSIC_LINUX_IMAGE: //p' .github/workflows/check.yml)"
+CLASSIC_BUILD=(docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp/home --volume "$PWD:/workspace" --workdir /workspace "$IMAGE")
 python3 protocol/tools/generate.py --check
 python3 -m unittest discover -s protocol/tests -p 'test_*.py'
-cmake -S protocol -B protocol/build -DCMAKE_BUILD_TYPE=Release
-cmake --build protocol/build --parallel
-ctest --test-dir protocol/build --output-on-failure
+"${CLASSIC_BUILD[@]}" cmake -S protocol -B protocol/build -DCMAKE_BUILD_TYPE=Release
+"${CLASSIC_BUILD[@]}" cmake --build protocol/build --parallel
+"${CLASSIC_BUILD[@]}" ctest --test-dir protocol/build --output-on-failure
 ```
 
-Run affected native suites from the wrapper root with the same resolved profile.
-The usual shared-contract closure is:
-
-```sh
-./atrinik build libatrinik --profile PROFILE --test
-./atrinik build server --profile PROFILE --test
-./atrinik build client --profile PROFILE --test
-```
-
-Use current build-plan fencing and worker resource rules. Add module-specific
-coverage/sanitizer and package checks when required. A successful generator check
-only proves the generated files match their inputs; it cannot prove a payload
-decoder or producer is correct.
+Then build and test both endpoints together with the integrated root preset,
+exactly as [classic-native-change](../classic-native-change/SKILL.md)
+describes; it links libatrinik, server, and client to the same protocol target.
+Add module-specific coverage/sanitizer and package checks when required. A
+successful generator check only proves the generated files match their inputs;
+it cannot prove a payload decoder or producer is correct.
 
 If the contract changes live connection or gameplay behavior, use
 [classic-runtime](../classic-runtime/SKILL.md) and observe the actual transition

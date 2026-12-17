@@ -8,7 +8,6 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins/atrinik-development"
 SKILLS = PLUGIN / "skills"
-DOCS = PLUGIN / "references/atrinik-workspace/docs"
 LINK = re.compile(r"\[[^]]+\]\(([^)]+)\)")
 
 
@@ -51,193 +50,23 @@ def skill_frontmatter(path: Path) -> tuple[str, str]:
 
 
 class ImportedSkillContractTests(unittest.TestCase):
-    def test_observation_recovery_has_distinct_prepublication_protocol(self) -> None:
-            skill = SKILLS / "atrinik-issue-delivery"
-            reference = "resource-observation-recovery.md"
-            for path in (skill / "SKILL.md", skill / "references/preparation.md"):
-                self.assertIn(reference, path.read_text())
-            protocol = (skill / "references" / reference).read_text()
-            for contract in ("correct-resource-observations-cas", "admit-in-progress-targets-cas",
-                             "advance-retained-dependency-cas", "--retained-build-plan", "retained-runtime:PLAN_SHA256",
-                             "`declare`", "`plan`", "`built`", "`topology`",
-                             "target-refresh-cas", "revalidate-current-targets-cas",
-                             "Candidate helpers are fixture-only", "byte-identical",
-                             "JSON stdout", "configuration digest", "not a Docker verifier",
-                             "generic external-runtime release/archive limitations"):
-                with self.subTest(contract=contract):
-                    self.assertIn(contract, protocol)
-    
-    def test_same_head_reconnect_uses_public_neutral_proof(self) -> None:
-            issue = SKILLS / "atrinik-issue-delivery"
-            project = SKILLS / "atrinik-project-delivery"
-            for path in (
-                issue / "references/preparation.md",
-                issue / "references/delivery-ledger.md",
-                project / "references/coordinator.md",
-            ):
-                with self.subTest(path=path):
-                    self.assertIn("revalidate-current-targets-cas", path.read_text())
-            protocol = (issue / "references/delivery-ledger.md").read_text()
-            self.assertIn("--expected-generation GENERATION --expected-digest SHA256", protocol)
-            self.assertNotIn("--expected-inode", protocol)
-            self.assertIn("original generation/digest pair", protocol)
-            self.assertIn("fresh actor and every target", protocol)
-            self.assertIn("unmerged candidate helper", protocol)
-            command_section = protocol.split("## Use the command surface", 1)[1].split("## ", 1)[0]
-            self.assertIn("revalidate-current-targets-cas REVIEW_ROOT LEDGER_NAME", command_section)
-            self.assertIn("[Revalidate every unchanged current target]", protocol)
-    
-    def test_content_issue_delivery_uses_main_as_sole_authored_source(self) -> None:
+    def test_content_change_uses_main_as_sole_authored_source(self) -> None:
             content = " ".join(
                 (
                     SKILLS / "atrinik-content-change/SKILL.md"
                 ).read_text(encoding="utf-8").split()
             )
-            delivery_root = SKILLS / "atrinik-issue-delivery"
-            delivery = " ".join(
-                read_guidance_contract(delivery_root / "SKILL.md").split()
-            )
-            report = (delivery_root / "assets/deep-review-report.md").read_text(
-                encoding="utf-8"
-            )
-            checklist = (
-                delivery_root / "references/deep-review-checklist.md"
-            ).read_text(encoding="utf-8")
-    
             for marker in {
                 "`content@main` is the sole authored source",
                 "select the target-specific publisher",
                 "never edit, recreate, or create a PR against the former `1.x` line",
                 "Classic-target artifact generated from it",
-            }:
-                with self.subTest(surface="content", marker=marker):
-                    self.assertIn(marker, content)
-            for marker in {
-                "author only on `main`",
-                "validate every affected target and consumer",
-                "former `1.x` branch no longer exists as a live delivery target",
-                "request a backport there",
-                "A content `main` PR may close an explicitly selected issue",
-            }:
-                with self.subTest(surface="delivery", marker=marker):
-                    self.assertIn(marker, delivery)
-            self.assertIn("## Reviewed revision", report)
-            self.assertIn("issues remain open", report)
-            self.assertIn("independent final integrated review", checklist)
-            self.assertIn("Missing or timed-out checks are not success", checklist)
-    
-    def test_program_master_publication_ledger_is_fail_closed(self) -> None:
-            skill = SKILLS / "atrinik-program-delivery"
-            body = " ".join(
-                read_guidance_contract(skill / "SKILL.md").split()
-            )
-            ledger = " ".join(
-                (skill / "references/master-publication-ledger.md")
-                .read_text(encoding="utf-8")
-                .split()
-            )
-            report = (skill / "assets/program-delivery-report.md").read_text(
-                encoding="utf-8"
-            )
-            checklist = " ".join(
-                (skill / "references/program-review-checklist.md")
-                .read_text(encoding="utf-8")
-                .split()
-            )
-            interface = " ".join(
-                (skill / "agents/openai.yaml").read_text(encoding="utf-8").split()
-            )
-    
-            for marker in {
-                "<coordinate-sha256>.ledger.json",
-                "GitHub linkage, marker text, the report, a leaf ledger",
-                "Never adopt live text, an issue, a relationship, or a marker",
-                "<coordinate-sha256>.publication.lock",
-                "goal-specific locks are forbidden",
-                "Path replacement stops the writer",
-                "lock on the replaceable JSON path is invalid",
-                "schema_version: 1",
-                "goal_thread_id",
-                "exact UTF-8 objective returned by the goal API",
-                "contiguous integers from 1",
-                "ordinary leaf progress does not rekey it",
-                "next_ordered_graph: null | [graph_entry]",
-                "json.dumps(value, ensure_ascii=False",
-                "<!-- atrinik-program-delivery:v1 sha256=<64 lowercase hex> -->",
-                "final line of `intended_body`",
-                "record the canonical destination path as `self`",
-                "at most 100 pages",
-                "16 MiB total body bytes",
-                "incomplete pagination and stops",
-                "two consecutive complete scans",
-                "newly visible exact result",
-                "## Ordered-graph same-node rekey",
-                "Graph changes never create a new comment",
-                "`next_authority`/`next_ordered_graph`",
-                "interruption must never permit POST",
-                "one proposed missing-child publication",
-                "zero occurrences of the",
-                "## Missing-child creation and native linking",
-                "never create again",
-                "never link again",
-                "ProgramLedgerModelTests",
-                "GitHub exposes no relationship node ID",
-                "atrinik-program-child",
-                "proposal's recorded position",
-                "pre_call_issue_node_ids",
-                "pre_call_subissue_node_ids",
-                "never accept a caller-supplied digest label",
+                "python3 tools/validate.py",
+                "use `classic-runtime`",
             }:
                 with self.subTest(marker=marker):
-                    self.assertIn(marker, ledger)
-    
-            self.assertIn("references/master-publication-ledger.md", body)
-            self.assertIn("before master-comment or missing-child mutation", body)
-            self.assertLess(
-                ledger.index("persist `planned` with exact intended body"),
-                ledger.index("persist `in-flight` before the first POST"),
-            )
-            self.assertLess(
-                ledger.index("persist `in-flight` before the first POST"),
-                ledger.index("Call once"),
-            )
-            for marker in {
-                "## Machine ledger mirror (evidence only)",
-                "Canonical ledger path:",
-                "Repository/master coordinate SHA-256:",
-                "Goal authority / exact objective SHA-256:",
-                "Remote comment node ID:",
-                "## Leaf ledger composition",
-                "Final master-comment generation / node / body digests:",
-                "never authorizes publication",
-                "Stable lock canonical path:",
-                "Current / next authority and graph-rekey phase:",
-                "Child create phase / intent digest / issue number / node / URL:",
-                "Native link phase / intent digest / parent-child proof digest:",
-            }:
-                self.assertIn(marker, report)
-            for marker in {
-                "Master publication recovery",
-                "generation/digest CAS",
-                "complete bounded comment pagination",
-                "accepted-but-not-yet-visible result",
-                "ledger/report loss",
-                "without live GitHub mutation",
-                "cannot authorize or recover a write",
-                "stable non-replaced lock file",
-                "ordered-graph same-node rekeying",
-                "summaries remain local",
-                "separate create/link state slots",
-            }:
-                self.assertIn(marker, checklist)
-            self.assertIn("machine-readable program ledger", interface)
-            self.assertIn(
-                "Without durable goal authority, keep summaries and proposed children local",
-                body,
-            )
-            self.assertIn("create no master ledger, master comment, child, or link", body)
-            self.assertIn("Publish the master summary only through", body)
-    
+                    self.assertIn(marker, content)
+
     def test_native_pr_stack_governance_is_guarded_and_complete(self) -> None:
             skill = SKILLS / "atrinik-github-governance"
             package = {
@@ -297,11 +126,6 @@ class ImportedSkillContractTests(unittest.TestCase):
                           "against a fresh live read"}:
                 with self.subTest(stale=stale):
                     self.assertNotIn(stale, normalized_body)
-            for name in ("atrinik-issue-delivery/references/preparation.md",
-                         "atrinik-program-delivery/SKILL.md"):
-                with self.subTest(status_source=name):
-                    self.assertIn("`github-settings/config/planning.json`",
-                                  (SKILLS / name).read_text(encoding="utf-8"))
             self.assertIn("review a native PR stack", interface)
             self.assertIn("explicit user authority", interface)
     
@@ -332,8 +156,6 @@ class ImportedSkillContractTests(unittest.TestCase):
                 "cannot list unknown requests",
                 "parent-to-head incremental diff",
                 "trunk-to-selected-top cumulative diff",
-                "deep-review checklist",
-                "integration checklist",
                 "Any push, rebase, retarget, membership change, lower-layer merge",
                 "every required and applicable check exists and passes",
                 "no self-approval is used",
@@ -399,7 +221,7 @@ class ImportedSkillContractTests(unittest.TestCase):
                     self.assertIn(prohibited, normalized)
     
             self.assertIn(
-                "Merge-ready handoffs from issue or program delivery are inputs",
+                "Merge-ready handoffs from earlier delivery work are inputs",
                 normalized,
             )
             self.assertNotIn("stacked pull request", reference.lower())
@@ -419,73 +241,41 @@ class ImportedSkillContractTests(unittest.TestCase):
             self.assertIn("including review under an explicit merge request", normalized)
             self.assertIn("do not create or update any report or other file", normalized)
             self.assertIn("Only a separately write-authorized delivery", normalized)
-            self.assertIn(
-                "In every standalone PR stack review phase, reuse only their review",
-                normalized,
+            for marker in {
+                "For each implementation layer, check acceptance behavior",
+                "cross-layer interactions that no single layer diff can prove",
+                "A blocker needs a concrete failure, unmet acceptance criterion, or violated contract",
+                "Keep that evidence in memory and the response",
+            }:
+                with self.subTest(review_marker=marker):
+                    self.assertIn(marker, normalized)
+            self.assertNotIn("deep-review checklist", normalized)
+            self.assertNotIn("program-delivery", normalized)
+
+    def test_project_delivery_uses_plain_worktrees_without_helper_state(self) -> None:
+            skill = SKILLS / "atrinik-project-delivery"
+            self.assertEqual(
+                {path.relative_to(skill).as_posix() for path in skill.rglob("*") if path.is_file()},
+                {"SKILL.md", "agents/openai.yaml"},
             )
-            self.assertIn(
-                "this contract overrides the deep-review checklist's report-instantiation",
-                normalized,
-            )
-            self.assertIn("Keep that evidence in memory and the response", normalized)
-            issue_delivery = (
-                SKILLS / "atrinik-issue-delivery/SKILL.md"
-            ).read_text(encoding="utf-8")
-            authority_corpus = issue_delivery + (
-                DOCS / "WINDOWS_GPU_PREFLIGHT.md"
-            ).read_text(encoding="utf-8")
-            program_delivery = (
-                SKILLS / "atrinik-program-delivery/SKILL.md"
-            ).read_text(encoding="utf-8")
-            self.assertIn("It does not authorize", authority_corpus)
-            self.assertRegex(issue_delivery, r"\bmerges?\b")
-            self.assertIn("Do not infer merge authority", program_delivery)
-            self.assertNotIn("merge-async", issue_delivery)
-            self.assertNotIn("merge-async", program_delivery)
-    
-    def test_retained_recovery_and_helper_certification_remain_specialized(self) -> None:
-            skill = SKILLS / "atrinik-issue-delivery"
-            recovery = (skill / "references/resource-observation-recovery.md").read_text(encoding="utf-8")
-            certification = (skill / "references/helper-lifecycle-review.md").read_text(encoding="utf-8")
-            checklist = (skill / "references/deep-review-checklist.md").read_text(encoding="utf-8")
-    
-            for invariant in {
-                "correct-resource-observations-cas",
-                "admit-in-progress-targets-cas",
-                "advance-retained-dependency-cas",
-                "Candidate helpers are fixture-only",
-                "revalidate-current-targets-cas",
+            text = " ".join((skill / "SKILL.md").read_text(encoding="utf-8").split())
+            for marker in {
+                "an owned Git worktree in the owning repository (`git worktree add`)",
+                "its own build directory",
+                "never copy their patches into a new leaf",
+                "The plan grants no Git worktree reuse or external authority",
+                "Each writing worker owns one repository worktree and a disjoint path or branch",
+                "independent final review",
+                "Readiness is not merge or deployment authority",
+                "Close the parent only with explicit closure authority",
             }:
-                self.assertIn(invariant, recovery)
-            for invariant in {
-                "strict schema parsing",
-                "generation/digest CAS",
-                "contributor-section/outside-byte ownership",
-                "missing, duplicated, reordered",
-            }:
-                self.assertIn(invariant, certification)
-            self.assertIn("independent final integrated review", checklist)
-    
-    def test_program_and_project_entries_route_source_and_bound_leaves(self) -> None:
-            program = SKILLS / "atrinik-program-delivery/SKILL.md"
-            project = SKILLS / "atrinik-project-delivery/SKILL.md"
-            program_text = program.read_text(encoding="utf-8")
-            project_text = project.read_text(encoding="utf-8")
-            normalized_program = " ".join(program_text.split())
-    
-            self.assertIn("../atrinik-issue-delivery/SKILL.md", LINK.findall(program_text))
-            for invariant in {
-                "explicit issue mode for every leaf",
-                "never delegates PR-mode adoption",
-                "Do not merge or close anything",
-                "cumulative program review",
-            }:
-                self.assertIn(invariant, normalized_program)
-            self.assertIn("../../references/atrinik-workspace/docs/SOURCE_DELIVERY.md", LINK.findall(project_text))
-            self.assertIn("existing bound issue/PR delivery", project_text)
-            self.assertIn("independent final review", project_text)
-    
-    
+                with self.subTest(marker=marker):
+                    self.assertIn(marker, text)
+            for stale in {"project_delivery", "ledger", "revalidate-current-targets-cas",
+                          "SOURCE_DELIVERY", "coordinator probe"}:
+                with self.subTest(stale=stale):
+                    self.assertNotIn(stale, text)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "policy": {
     "original_objects_describe_import_provenance": true,
     "current_files_may_include_documented_migration_edits": true,
@@ -17,11 +17,6 @@
       },
       "skills": [
         {
-          "source_path": ".agents/skills/atrinik-c-change",
-          "destination_path": "plugins/atrinik-development/skills/atrinik-c-change",
-          "tree": "6f430ce2fa1c4509a3cdd2653fbb0cce3f878135"
-        },
-        {
           "source_path": ".agents/skills/atrinik-content-change",
           "destination_path": "plugins/atrinik-development/skills/atrinik-content-change",
           "tree": "5cb5238c2fc6ffe82cec9d5e9f3bb986149e3c6e"
@@ -37,24 +32,9 @@
           "tree": "521f447cd104cf2754b55bf48d7659186dd18e1c"
         },
         {
-          "source_path": ".agents/skills/atrinik-issue-delivery",
-          "destination_path": "plugins/atrinik-development/skills/atrinik-issue-delivery",
-          "tree": "0224b9fe878f37bcdf79688b3283da3200e4ca11"
-        },
-        {
           "source_path": ".agents/skills/atrinik-linux-gpu-qualification",
           "destination_path": "plugins/atrinik-development/skills/atrinik-linux-gpu-qualification",
           "tree": "627c65a168e6f5505df75d15213184aee4ec9ffb"
-        },
-        {
-          "source_path": ".agents/skills/atrinik-multi-repo-workspace",
-          "destination_path": "plugins/atrinik-development/skills/atrinik-multi-repo-workspace",
-          "tree": "c6eccf5a5409a6f30e6ff8555e8e68c2f82d927d"
-        },
-        {
-          "source_path": ".agents/skills/atrinik-program-delivery",
-          "destination_path": "plugins/atrinik-development/skills/atrinik-program-delivery",
-          "tree": "ceb1c5d1c3e10282a60b2ed3a3b089635ef8430a"
         },
         {
           "source_path": ".agents/skills/atrinik-project-delivery",
@@ -65,49 +45,61 @@
           "source_path": ".agents/skills/atrinik-protocol-change",
           "destination_path": "plugins/atrinik-development/skills/atrinik-protocol-change",
           "tree": "dc4f7fde33c533e59e6d20b7c2f9e02c8ebd94e2"
-        },
-        {
-          "source_path": ".agents/skills/atrinik-server-runtime",
-          "destination_path": "plugins/atrinik-development/skills/atrinik-server-runtime",
-          "tree": "1c9f218c12099cfc17594e304c38a03d8929dd6b"
-        },
-        {
-          "source_path": ".agents/skills/atrinik-test-scenario",
-          "destination_path": "plugins/atrinik-development/skills/atrinik-test-scenario",
-          "tree": "2e362e551fb23fdd9077360874d8e2da61e93e26"
         }
       ],
-      "resources": [
-        {
-          "source_path": "docs/COORDINATOR_AUTH.md",
-          "destination_path": "plugins/atrinik-development/references/atrinik-workspace/docs/COORDINATOR_AUTH.md",
-          "blob": "0428f230402d96c296f5450b30a25d085ecec6d2"
-        },
-        {
-          "source_path": "docs/LINUX_EXECUTION.md",
-          "destination_path": "plugins/atrinik-development/references/atrinik-workspace/docs/LINUX_EXECUTION.md",
-          "blob": "2f3895a60935b691f9887ce043d4441c1e9a6212"
-        },
-        {
-          "source_path": "docs/RUNTIME_HANDOFF.md",
-          "destination_path": "plugins/atrinik-development/references/atrinik-workspace/docs/RUNTIME_HANDOFF.md",
-          "blob": "4570f90a06fafe4ec0ed09d8f66709b84d48f9b2"
-        },
-        {
-          "source_path": "docs/SOURCE_DELIVERY.md",
-          "destination_path": "plugins/atrinik-development/references/atrinik-workspace/docs/SOURCE_DELIVERY.md",
-          "blob": "7ce92690881272390efc68a16383f789cc873c8f"
-        },
-        {
-          "source_path": "docs/WINDOWS_GPU_PREFLIGHT.md",
-          "destination_path": "plugins/atrinik-development/references/atrinik-workspace/docs/WINDOWS_GPU_PREFLIGHT.md",
-          "blob": "3f360fc5628f8a53e8a90805068946a2b99b3567"
-        }
-      ],
+      "retired": {
+        "plugin_version": "2.0.0",
+        "reason": "The ./atrinik workspace CLI was retired and atrinik/atrinik archived; these skills and documents taught only that CLI.",
+        "entries": [
+          {
+            "source_path": ".agents/skills/atrinik-c-change",
+            "tree": "6f430ce2fa1c4509a3cdd2653fbb0cce3f878135"
+          },
+          {
+            "source_path": ".agents/skills/atrinik-issue-delivery",
+            "tree": "0224b9fe878f37bcdf79688b3283da3200e4ca11"
+          },
+          {
+            "source_path": ".agents/skills/atrinik-multi-repo-workspace",
+            "tree": "c6eccf5a5409a6f30e6ff8555e8e68c2f82d927d"
+          },
+          {
+            "source_path": ".agents/skills/atrinik-program-delivery",
+            "tree": "ceb1c5d1c3e10282a60b2ed3a3b089635ef8430a"
+          },
+          {
+            "source_path": ".agents/skills/atrinik-server-runtime",
+            "tree": "1c9f218c12099cfc17594e304c38a03d8929dd6b"
+          },
+          {
+            "source_path": ".agents/skills/atrinik-test-scenario",
+            "tree": "2e362e551fb23fdd9077360874d8e2da61e93e26"
+          },
+          {
+            "source_path": "docs/COORDINATOR_AUTH.md",
+            "blob": "0428f230402d96c296f5450b30a25d085ecec6d2"
+          },
+          {
+            "source_path": "docs/LINUX_EXECUTION.md",
+            "blob": "2f3895a60935b691f9887ce043d4441c1e9a6212"
+          },
+          {
+            "source_path": "docs/RUNTIME_HANDOFF.md",
+            "blob": "4570f90a06fafe4ec0ed09d8f66709b84d48f9b2"
+          },
+          {
+            "source_path": "docs/SOURCE_DELIVERY.md",
+            "blob": "7ce92690881272390efc68a16383f789cc873c8f"
+          },
+          {
+            "source_path": "docs/WINDOWS_GPU_PREFLIGHT.md",
+            "blob": "3f360fc5628f8a53e8a90805068946a2b99b3567"
+          }
+        ]
+      },
       "migration_edits": [
-        "Relocated links to the five packaged public reference documents.",
+        "Relocated links to the five packaged public reference documents (removed in plugin 2.0.0).",
         "Replaced links to public upstream documents outside the package with immutable atrinik/atrinik revision URLs.",
-        "Omitted the operational delivery_ledger.py helper; guidance selects only the helper inside an exact verified accepted wrapper root, preferring scripts/delivery_ledger.py and falling back to the historical .agents/skills/atrinik-issue-delivery/scripts/delivery_ledger.py path for accepted older wrappers.",
         "Updated package-relative routing and plugin presentation metadata without changing skill invocation policies."
       ]
     }
@@ -141,12 +133,36 @@
             "AGENTS.md",
             "atrinik_workspace/cli.py"
           ]
+        },
+        {
+          "repository": "https://github.com/atrinik/classic.git",
+          "revision": "bcdc71c0e7fc2866a8cc70803f37ae36faa50435",
+          "paths": [
+            "AGENTS.md",
+            "README.md",
+            "CMakePresets.json",
+            ".github/workflows/check.yml",
+            "client/tools/dependencies.py",
+            "server/tools/dependencies.py",
+            "tools/ci/prepare_gpu_shaders.sh",
+            "cmake/toolchains/llvm.cmake"
+          ]
+        },
+        {
+          "repository": "https://github.com/atrinik/classic.git",
+          "revision": "68e81abd6558e043191c0f0ed55aa4cece6c3bec",
+          "paths": [
+            "README.md",
+            "tools/dev/run-local",
+            "tools/ci/linux_platform.py"
+          ]
         }
       ],
       "transformations": [
         "Original explanatory prose and command examples derived from public interface contracts.",
         "New UI metadata and synthetic tests were independently authored.",
-        "No source-license conversion is claimed."
+        "No source-license conversion is claimed.",
+        "Plugin 2.0.0 rewrote the commands for direct CMake preset builds in the pinned classic-build container and classic/tools/dev/run-local; the wrapper observation is historical."
       ]
     },
     {
@@ -173,12 +189,36 @@
             "AGENTS.md",
             "atrinik_workspace/cli.py"
           ]
+        },
+        {
+          "repository": "https://github.com/atrinik/classic.git",
+          "revision": "bcdc71c0e7fc2866a8cc70803f37ae36faa50435",
+          "paths": [
+            "AGENTS.md",
+            "README.md",
+            "CMakePresets.json",
+            ".github/workflows/check.yml",
+            "client/tools/dependencies.py",
+            "server/tools/dependencies.py",
+            "tools/ci/prepare_gpu_shaders.sh",
+            "cmake/toolchains/llvm.cmake"
+          ]
+        },
+        {
+          "repository": "https://github.com/atrinik/classic.git",
+          "revision": "68e81abd6558e043191c0f0ed55aa4cece6c3bec",
+          "paths": [
+            "README.md",
+            "tools/dev/run-local",
+            "tools/ci/linux_platform.py"
+          ]
         }
       ],
       "transformations": [
         "Original explanatory prose and command examples derived from public interface contracts.",
         "New UI metadata and synthetic tests were independently authored.",
-        "No source-license conversion is claimed."
+        "No source-license conversion is claimed.",
+        "Plugin 2.0.0 rewrote the commands for direct CMake preset builds in the pinned classic-build container and classic/tools/dev/run-local; the wrapper observation is historical."
       ]
     },
     {
@@ -205,166 +245,67 @@
             "AGENTS.md",
             "atrinik_workspace/cli.py"
           ]
+        },
+        {
+          "repository": "https://github.com/atrinik/classic.git",
+          "revision": "bcdc71c0e7fc2866a8cc70803f37ae36faa50435",
+          "paths": [
+            "AGENTS.md",
+            "README.md",
+            "CMakePresets.json",
+            ".github/workflows/check.yml",
+            "client/tools/dependencies.py",
+            "server/tools/dependencies.py",
+            "tools/ci/prepare_gpu_shaders.sh",
+            "cmake/toolchains/llvm.cmake"
+          ]
+        },
+        {
+          "repository": "https://github.com/atrinik/classic.git",
+          "revision": "68e81abd6558e043191c0f0ed55aa4cece6c3bec",
+          "paths": [
+            "README.md",
+            "tools/dev/run-local",
+            "tools/ci/linux_platform.py"
+          ]
         }
       ],
       "transformations": [
         "Original explanatory prose and command examples derived from public interface contracts.",
         "New UI metadata and synthetic tests were independently authored.",
-        "No source-license conversion is claimed."
+        "No source-license conversion is claimed.",
+        "Plugin 2.0.0 rewrote the commands for direct CMake preset builds in the pinned classic-build container and classic/tools/dev/run-local; the wrapper observation is historical."
       ]
     }
   ],
-  "current_file_updates": [
+  "local_changes": [
     {
-      "repository": "https://github.com/atrinik/atrinik.git",
-      "revision": "a9661a2bd978107fe4e01e45b2e22fcd1e2d095c",
-      "source_path": "docs/LINUX_EXECUTION.md",
-      "destination_path": "plugins/atrinik-development/references/atrinik-workspace/docs/LINUX_EXECUTION.md",
-      "source_blob": "01c111fc459aee8aa1a9dfea5d1a879bfc28896a",
-      "destination_blob": "b3b62cf016cc620228e258331fc83fd4ac37884b",
-      "license": {
-        "spdx": "MIT",
-        "path": "LICENSE",
-        "blob": "ae279af2f927edd5ab41f7fa95c72d2d99010de2"
-      },
-      "transformations": [
-        "Retained package-relative links to the five packaged resources; replaced links outside the package with immutable source-revision URLs."
-      ],
-      "link_updates": [
-        {
-          "source_target": "../README.md#pinned-build-and-runtime-containers",
-          "destination_target": "https://github.com/atrinik/atrinik/blob/a9661a2bd978107fe4e01e45b2e22fcd1e2d095c/README.md#pinned-build-and-runtime-containers"
-        },
-        {
-          "source_target": "NATIVE_LINUX_TOOLCHAIN.md",
-          "destination_target": "https://github.com/atrinik/atrinik/blob/a9661a2bd978107fe4e01e45b2e22fcd1e2d095c/docs/NATIVE_LINUX_TOOLCHAIN.md"
-        },
-        {
-          "source_target": "../README.md",
-          "destination_target": "https://github.com/atrinik/atrinik/blob/a9661a2bd978107fe4e01e45b2e22fcd1e2d095c/README.md"
-        }
-      ]
-    },
-    {
-      "repository": "https://github.com/atrinik/atrinik.git",
-      "revision": "a9661a2bd978107fe4e01e45b2e22fcd1e2d095c",
-      "source_path": "docs/WINDOWS_GPU_PREFLIGHT.md",
-      "destination_path": "plugins/atrinik-development/references/atrinik-workspace/docs/WINDOWS_GPU_PREFLIGHT.md",
-      "source_blob": "d39140ce9ebb362fa71f512accce3955ae2b2903",
-      "destination_blob": "d39140ce9ebb362fa71f512accce3955ae2b2903",
-      "license": {
-        "spdx": "MIT",
-        "path": "LICENSE",
-        "blob": "ae279af2f927edd5ab41f7fa95c72d2d99010de2"
-      },
-      "transformations": [
-        "Copied source bytes unchanged; all existing resource links remain package-relative."
-      ],
-      "link_updates": []
-    },
-    {
-      "repository": "https://github.com/atrinik/atrinik.git",
-      "revision": "8b00b5b3b44f1230b5df97715b613a68150e5a68",
-      "source_path": "docs/LINUX_EXECUTION.md",
-      "destination_path": "plugins/atrinik-development/references/atrinik-workspace/docs/LINUX_EXECUTION.md",
-      "source_blob": "7a43aa398f6478c7e4e11e4632b417b524fbaf0e",
-      "destination_blob": "ccbd6df60204b1edad734b3c0d56871547457139",
-      "license": {
-        "spdx": "MIT",
-        "path": "LICENSE",
-        "blob": "ae279af2f927edd5ab41f7fa95c72d2d99010de2"
-      },
-      "transformations": [
-        "Retained package-relative links to the five packaged resources; replaced links outside the package with immutable source-revision URLs."
-      ],
-      "link_updates": [
-        {
-          "source_target": "../README.md#pinned-build-and-runtime-containers",
-          "destination_target": "https://github.com/atrinik/atrinik/blob/8b00b5b3b44f1230b5df97715b613a68150e5a68/README.md#pinned-build-and-runtime-containers"
-        },
-        {
-          "source_target": "NATIVE_LINUX_TOOLCHAIN.md",
-          "destination_target": "https://github.com/atrinik/atrinik/blob/8b00b5b3b44f1230b5df97715b613a68150e5a68/docs/NATIVE_LINUX_TOOLCHAIN.md"
-        },
-        {
-          "source_target": "../README.md",
-          "destination_target": "https://github.com/atrinik/atrinik/blob/8b00b5b3b44f1230b5df97715b613a68150e5a68/README.md"
-        }
-      ]
-    }
-  ],
-  "local_authored_updates": [
-    {
-      "repository": "https://github.com/atrinik/agent-integrations.git",
       "revision": "f723d04a095e8e8d44d54b5ca6a85475f2713912",
-      "source_path": "plugins/atrinik-development/skills/atrinik-linux-gpu-qualification/references/linux-vulkan.md",
-      "source_url": "https://github.com/atrinik/agent-integrations/blob/f723d04a095e8e8d44d54b5ca6a85475f2713912/plugins/atrinik-development/skills/atrinik-linux-gpu-qualification/references/linux-vulkan.md",
-      "source_blob": "d33f886693485bdc6d699c2acc16825b166e939d",
-      "destination_path": "plugins/atrinik-development/skills/atrinik-linux-gpu-qualification/references/linux-vulkan.md",
-      "destination_blob": "d33f886693485bdc6d699c2acc16825b166e939d",
-      "baseline": {
-        "revision": "0401a87fe0e8f87bf7783e9d040d717d28afff23",
-        "path": "plugins/atrinik-development/skills/atrinik-linux-gpu-qualification/references/linux-vulkan.md",
-        "blob": "eb33af28d88dd01757d802b3317f0e3a4620c118"
-      },
-      "license": {
-        "spdx": "MIT",
-        "path": "LICENSE",
-        "blob": "ae279af2f927edd5ab41f7fa95c72d2d99010de2",
-        "source_url": "https://github.com/atrinik/agent-integrations/blob/f723d04a095e8e8d44d54b5ca6a85475f2713912/LICENSE"
-      },
-      "transformations": [
-        "Locally authored update from the recorded baseline: require LLVM 23.1.3 executable roles, compiler-rt and libunwind for native Linux qualification; select the candidate cmake/toolchains/llvm.cmake in the fresh GPU build command.",
-        "Retained all other qualification text, links and authority boundaries; no hardware, audible or human golden qualification is claimed."
-      ]
+      "paths": [
+        "plugins/atrinik-development/skills/atrinik-linux-gpu-qualification/references/linux-vulkan.md"
+      ],
+      "summary": "Required LLVM 23.1.3 executable roles, compiler-rt and libunwind for native Linux qualification and selected cmake/toolchains/llvm.cmake in the fresh GPU build command."
     },
     {
-      "repository": "https://github.com/atrinik/agent-integrations.git",
-      "revision": "f723d04a095e8e8d44d54b5ca6a85475f2713912",
-      "source_path": "plugins/atrinik-development/skills/atrinik-multi-repo-workspace/SKILL.md",
-      "source_url": "https://github.com/atrinik/agent-integrations/blob/f723d04a095e8e8d44d54b5ca6a85475f2713912/plugins/atrinik-development/skills/atrinik-multi-repo-workspace/SKILL.md",
-      "source_blob": "e9ae25924fef108d33a335a57b80cdd8f2ace623",
-      "destination_path": "plugins/atrinik-development/skills/atrinik-multi-repo-workspace/SKILL.md",
-      "destination_blob": "e9ae25924fef108d33a335a57b80cdd8f2ace623",
-      "baseline": {
-        "revision": "0401a87fe0e8f87bf7783e9d040d717d28afff23",
-        "path": "plugins/atrinik-development/skills/atrinik-multi-repo-workspace/SKILL.md",
-        "blob": "3f9f8d075a6b90cc159a3b1d1ca687b29d8360d0"
-      },
-      "license": {
-        "spdx": "MIT",
-        "path": "LICENSE",
-        "blob": "ae279af2f927edd5ab41f7fa95c72d2d99010de2",
-        "source_url": "https://github.com/atrinik/agent-integrations/blob/f723d04a095e8e8d44d54b5ca6a85475f2713912/LICENSE"
-      },
-      "transformations": [
-        "Locally authored wording compression from the recorded baseline: shortened diagnostics, source routing, workspace selection and handoff prose by 120 bytes.",
-        "Preserved every Markdown link and shell command block, and all ownership, authority, lease, cleanup, runtime, host-authentication and provenance conditions."
-      ]
-    },
-    {
-      "repository": "https://github.com/atrinik/agent-integrations.git",
       "revision": "c28a11d797435e998adfe213742d85490d9d9c55",
-      "source_path": "plugins/atrinik-development/skills/atrinik-github-governance/SKILL.md",
-      "source_url": "https://github.com/atrinik/agent-integrations/blob/c28a11d797435e998adfe213742d85490d9d9c55/plugins/atrinik-development/skills/atrinik-github-governance/SKILL.md",
-      "source_blob": "b17f8bd77718cee6d30e14a736b18a81f0127959",
-      "destination_path": "plugins/atrinik-development/skills/atrinik-github-governance/SKILL.md",
-      "destination_blob": "b17f8bd77718cee6d30e14a736b18a81f0127959",
-      "baseline": {
-        "revision": "692c9a5e09b3b4be697fad500af6b7596913b078",
-        "path": "plugins/atrinik-development/skills/atrinik-github-governance/SKILL.md",
-        "blob": "c0a5c1798ebe690cb779ac2d3c5796f2523ddf8c"
-      },
-      "license": {
-        "spdx": "MIT",
-        "path": "LICENSE",
-        "blob": "ae279af2f927edd5ab41f7fa95c72d2d99010de2",
-        "source_url": "https://github.com/atrinik/agent-integrations/blob/c28a11d797435e998adfe213742d85490d9d9c55/LICENSE"
-      },
-      "transformations": [
-        "Locally authored update from the recorded baseline, which carries the earlier update that retired the atrinik/github-settings publisher, audit and Project sync and banned its bin/ scripts from the current tree, old checkouts or releases.",
-        "Named the read-only check_settings.py in atrinik/github-settings for settings, ruleset, Actions policy and required-check work: its command, exit codes, running it before and after a change, stopping on differences the task did not cause, running a printed fix only when the task authorizes that exact change, and recording the change in a baseline pull request there; removed the vague live GitHub API comparison and retained the stack contract, PR publication contract, links and authority boundaries."
-      ]
+      "paths": [
+        "plugins/atrinik-development/skills/atrinik-github-governance/SKILL.md"
+      ],
+      "summary": "Named the read-only check_settings.py in atrinik/github-settings for settings work and retired its publisher and bin/ scripts."
+    },
+    {
+      "plugin_version": "2.0.0",
+      "paths": [
+        "plugins/atrinik-development/skills/atrinik-content-change/SKILL.md",
+        "plugins/atrinik-development/skills/atrinik-github-governance/SKILL.md",
+        "plugins/atrinik-development/skills/atrinik-github-governance/references/pr-stack-review-and-merge.md",
+        "plugins/atrinik-development/skills/atrinik-guidance-maintenance/SKILL.md",
+        "plugins/atrinik-development/skills/atrinik-linux-gpu-qualification/SKILL.md",
+        "plugins/atrinik-development/skills/atrinik-linux-gpu-qualification/references/linux-vulkan.md",
+        "plugins/atrinik-development/skills/atrinik-project-delivery/SKILL.md",
+        "plugins/atrinik-development/skills/atrinik-protocol-change/SKILL.md"
+      ],
+      "summary": "Removed ./atrinik wrapper commands, links to the retired skills and packaged wrapper documents, and the project coordinator helper; retained skills now describe per-repository worktrees and each repository's own build."
     }
   ]
 }

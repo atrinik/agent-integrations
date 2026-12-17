@@ -38,8 +38,9 @@ description: Publish Atrinik PRs, govern GitHub policy, or review and explicitly
 5. Keep controls Team-plan compatible; document and review Enterprise-only
    migrations.
 
-Use [shared read-only host auth](../../references/atrinik-workspace/docs/COORDINATOR_AUTH.md); verify actor
-and task capabilities. Only the host changes login/scopes; API mutation gates remain.
+Use the host's existing GitHub login read-only; verify the actor and the
+task's capabilities. Never print or copy tokens. Only the host owner changes
+the login or its scopes; API mutation gates remain.
 
 ## Optional commit-signing guidance
 
