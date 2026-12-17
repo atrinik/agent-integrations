@@ -13,8 +13,8 @@ description: Publish Atrinik PRs, govern GitHub policy, or review and explicitly
 2. For PR-only work, read its repository's `AGENTS.md`, use **Publish pull
    requests**, and skip steps 3–5.
 3. For policy, settings, rulesets, Actions policy, required checks, or release
-   governance, read the workspace guide and the current `README.md` and
-   `AGENTS.md` of `atrinik/github-settings`. Its publisher, audit and Project
+   governance, read the current `README.md` and `AGENTS.md` of
+   `atrinik/github-settings`. Its publisher, audit and Project
    sync are retired. Never run its `bin/` scripts (`publish*`, `audit`,
    `sync-project` and the rest), with or without `--apply`, from its current
    tree, an old checkout or a release, even where its `README.md` or
@@ -38,8 +38,9 @@ description: Publish Atrinik PRs, govern GitHub policy, or review and explicitly
 5. Keep controls Team-plan compatible; document and review Enterprise-only
    migrations.
 
-Use [shared read-only host auth](../../references/atrinik-workspace/docs/COORDINATOR_AUTH.md); verify actor
-and task capabilities. Only the host changes login/scopes; API mutation gates remain.
+Use the host's existing GitHub login read-only; verify the actor and the
+task's capabilities. Never print or copy tokens. Only the host owner changes
+the login or its scopes; API mutation gates remain.
 
 ## Optional commit-signing guidance
 

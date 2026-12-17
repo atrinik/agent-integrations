@@ -10,8 +10,8 @@ Use a `content` worktree and select the target-specific publisher during
 validation; never edit, recreate, or create a PR against the former `1.x`
 line. Retained `content-1x` checkouts, artifacts, and records are immutable
 migration or release evidence. When drafting a linked content/Classic issue,
-name `content@main` and the Classic-target artifact generated from it. Add
-`atrinik-multi-repo-workspace` for cross-repository work.
+name `content@main` and the Classic-target artifact generated from it. Use a
+separate owned worktree in each repository that cross-repository work touches.
 
 ## Establish the contract
 
@@ -34,6 +34,9 @@ python3 tools/validate.py
 git diff --check
 ```
 
-Run focused or read-only world audits only when relevant. For live behavior,
-select the exact worktree in a coherent profile and use wrapper-native
-build/topology commands plus `atrinik-test-scenario` for repeatable state.
+Run focused or read-only world audits only when relevant. `classic-runtime`
+runs the content release locked by Classic's dependency sync, not a content
+checkout, so live Classic checks of an unreleased content change are not
+supported: do not hand-edit Classic's synced runtime content to fake one.
+After a content release and a Classic lock update, verify live behavior with
+`classic-runtime`.

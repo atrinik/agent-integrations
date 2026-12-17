@@ -6,7 +6,7 @@ description: Qualify Classic Linux Vulkan on assigned real hardware for release 
 # Qualify the Classic Linux GPU renderer
 
 Compose the Classic-owned qualification harness; do not create another benchmark
-runner or duplicate its acceptance logic in the wrapper. Read the selected
+runner or duplicate its acceptance logic elsewhere. Read the selected
 Classic revision's `client/README.md`, `.github/workflows/gpu-qualification.yml`,
 `client/tools/verify_gpu_qualification.py`, and
 `client/tools/verify_gpu_fixture_provenance.py` before executing or judging
@@ -19,17 +19,17 @@ validation, review, and handoff commands.
 ## Admission
 
 Resolve an owned, clean Classic worktree and exact 40-character revision. Before
-any build or GPU process starts, obtain the coordinator's exact resource
-coordinate for the Linux GPU host or runner, Vulkan backend, hardware tier,
-headful display session, writable build root, owner, and bounded reservation.
-Follow [`docs/LINUX_EXECUTION.md`](../../references/atrinik-workspace/docs/LINUX_EXECUTION.md) for execution
-and authority boundaries and [`docs/SOURCE_DELIVERY.md`](../../references/atrinik-workspace/docs/SOURCE_DELIVERY.md)
-for new source work. Retained or shared resources keep their existing delivery,
-lease, and recovery protocol. Do not infer a reservation from device visibility,
-an environment flag, a CPU worker, or a proposed change.
+any build or GPU process starts, obtain from the owner the exact Linux GPU
+host or runner, Vulkan backend, hardware tier, headful display session,
+writable build root, and a bounded reservation. Classic's
+`tools/ci/linux_platform.py` prints the Docker desktop and GPU arguments; its
+report is not a reservation. Do not infer a reservation from device
+visibility, an environment flag, a CPU build container, or a proposed
+change.
 
-The pinned CPU build worker is useful for ordinary compile and toolchain checks,
-but it has no display or GPU mounts and supplies no GPU acceptance. A daily check
+The pinned `classic-build` container is useful for ordinary compile and
+toolchain checks, but it has no display or GPU mounts and supplies no GPU
+acceptance. A daily check
 that reports `gpu-hardware-qualification-required`, an emulated or software
 renderer, or a remote GPU without an actual qualified Linux hardware coordinate
 is a deferral, not passing Vulkan evidence.
