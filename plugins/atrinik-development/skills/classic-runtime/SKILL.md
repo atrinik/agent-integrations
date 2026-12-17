@@ -74,9 +74,9 @@ not claim a failed start succeeded or proceed past a failed prerequisite.
 Without a terminal you cannot close the client window or press Ctrl-C. Prefer
 `--exit-after` for bounded checks. Otherwise start run-local in the background,
 note its process ID, and stop it with SIGTERM to that PID: run-local then
-stops every container it started. A background job may ignore SIGINT, so do
-not rely on it there. Never stop it with SIGKILL or `docker stop`, which leave
-or kill containers outside its cleanup.
+stops every container it started (SIGINT and SIGHUP do the same). Never stop it
+with SIGKILL or `docker stop`, which leave or kill containers outside its
+cleanup.
 
 For a bounded smoke run against an existing build, reuse it and stop after a
 fixed time:
