@@ -137,7 +137,7 @@
         },
         {
           "repository": "https://github.com/atrinik/classic.git",
-          "revision": "bcdc71c0e7fc2866a8cc70803f37ae36faa50435",
+          "revision": "93696ec5f77cb23e87111a2c8950679bbf0d7d84",
           "paths": [
             "AGENTS.md",
             "README.md",
@@ -146,14 +146,7 @@
             "client/tools/dependencies.py",
             "server/tools/dependencies.py",
             "tools/ci/prepare_gpu_shaders.sh",
-            "cmake/toolchains/llvm.cmake"
-          ]
-        },
-        {
-          "repository": "https://github.com/atrinik/classic.git",
-          "revision": "7fd720d6d61db43093d1973c63987a931388362c",
-          "paths": [
-            "README.md",
+            "cmake/toolchains/llvm.cmake",
             "tools/dev/run-local",
             "tools/ci/linux_platform.py"
           ]
@@ -193,7 +186,7 @@
         },
         {
           "repository": "https://github.com/atrinik/classic.git",
-          "revision": "bcdc71c0e7fc2866a8cc70803f37ae36faa50435",
+          "revision": "93696ec5f77cb23e87111a2c8950679bbf0d7d84",
           "paths": [
             "AGENTS.md",
             "README.md",
@@ -202,14 +195,7 @@
             "client/tools/dependencies.py",
             "server/tools/dependencies.py",
             "tools/ci/prepare_gpu_shaders.sh",
-            "cmake/toolchains/llvm.cmake"
-          ]
-        },
-        {
-          "repository": "https://github.com/atrinik/classic.git",
-          "revision": "7fd720d6d61db43093d1973c63987a931388362c",
-          "paths": [
-            "README.md",
+            "cmake/toolchains/llvm.cmake",
             "tools/dev/run-local",
             "tools/ci/linux_platform.py"
           ]
@@ -249,7 +235,7 @@
         },
         {
           "repository": "https://github.com/atrinik/classic.git",
-          "revision": "bcdc71c0e7fc2866a8cc70803f37ae36faa50435",
+          "revision": "93696ec5f77cb23e87111a2c8950679bbf0d7d84",
           "paths": [
             "AGENTS.md",
             "README.md",
@@ -258,14 +244,7 @@
             "client/tools/dependencies.py",
             "server/tools/dependencies.py",
             "tools/ci/prepare_gpu_shaders.sh",
-            "cmake/toolchains/llvm.cmake"
-          ]
-        },
-        {
-          "repository": "https://github.com/atrinik/classic.git",
-          "revision": "7fd720d6d61db43093d1973c63987a931388362c",
-          "paths": [
-            "README.md",
+            "cmake/toolchains/llvm.cmake",
             "tools/dev/run-local",
             "tools/ci/linux_platform.py"
           ]
