@@ -71,9 +71,10 @@ not claim a failed start succeeded or proceed past a failed prerequisite.
 
 Without a terminal you cannot close the client window or press Ctrl-C. Prefer
 `--exit-after` for bounded checks. Otherwise start run-local in the background,
-note its process ID, and stop it with SIGTERM (or SIGINT) to that PID: run-local
-then stops every container it started. Never stop it with SIGKILL or
-`docker stop`, which leave or kill containers outside its cleanup.
+note its process ID, and stop it with SIGTERM to that PID: run-local then
+stops every container it started. A background job may ignore SIGINT, so do
+not rely on it there. Never stop it with SIGKILL or `docker stop`, which leave
+or kill containers outside its cleanup.
 
 For a bounded smoke run against an existing build, reuse it and stop after a
 fixed time:
@@ -112,7 +113,7 @@ feature check, and confirm no container you started is still running. Container
 names end in run-local's process ID, so filter on your own (replace `PID`):
 
 ```sh
-docker ps --filter name=atrinik-run-local-.*-PID
+docker ps --filter 'name=atrinik-run-local-.*-PID$'
 ```
 
 ## Deliver reproducible evidence

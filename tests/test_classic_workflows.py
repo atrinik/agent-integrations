@@ -73,7 +73,7 @@ class SyntheticRunLocal:
     def start(self, command, owner):
         self.calls.append(command)
         if command[:1] == ["docker"]:
-            if command != ["docker", "ps", "--filter", "name=atrinik-run-local-.*-PID"]:
+            if command != ["docker", "ps", "--filter", "name=atrinik-run-local-.*-PID$"]:
                 raise ValueError("only this run's container listing is published")
             return sorted(self.active.values())
         if command[:1] != ["tools/dev/run-local"]:
@@ -241,7 +241,7 @@ class ClassicWorkflowTests(unittest.TestCase):
         self.assertTrue(any(run.offline and run.extra for run in runs))
         self.assertTrue(any(run.no_build and run.exit_after for run in runs))
         self.assertFalse(endpoint.active)
-        self.assertEqual(endpoint.calls[-1], ["docker", "ps", "--filter", "name=atrinik-run-local-.*-PID"])
+        self.assertEqual(endpoint.calls[-1], ["docker", "ps", "--filter", "name=atrinik-run-local-.*-PID$"])
 
     def test_concurrent_tasks_use_disjoint_state_directories(self):
         endpoint = SyntheticRunLocal()
