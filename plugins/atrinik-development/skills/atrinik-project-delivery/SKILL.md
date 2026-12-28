@@ -8,32 +8,31 @@ description: Coordinate authorized Atrinik multi-issue projects across repositor
 Own the authorized project through verified acceptance. Launch, direct, reuse,
 and review workers yourself; do not ask the user to relay messages or restart a
 session merely to cross a milestone. Create a persistent goal only when the user
-explicitly requests one. Skill selection is not write authority.
+explicitly requests one. Skill selection is not write authority, and this
+coordination does not broaden product scope, repository ownership, external
+write, merge, or deployment authority.
 
-Read [the operator protocol](references/coordinator.md). Use
-`atrinik-multi-repo-workspace` when wrapper topology, profiles, or managed
-worktrees change. Use the canonical [source delivery contract](../../references/atrinik-workspace/docs/SOURCE_DELIVERY.md)
-for each new source-only leaf. Invoke `atrinik-issue-delivery` only for an
-existing bound issue/PR delivery or an operation that needs its ledger, shared
-runtime, or resource protocol; never silently migrate existing state.
-New source work normally uses an owned native Linux worktree; an isolated build
-container may run toolchain checks without owning the delivery.
+Each leaf is ordinary source work: an owned Git worktree in the owning
+repository (`git worktree add`), with its own build directory, delivered as a
+pull request through that repository's normal contract. A pinned build
+container may run toolchain checks without owning the delivery. Existing dirty
+worktrees and foreign sessions stay external until their owner hands them off;
+never copy their patches into a new leaf.
 
 ## Plan and delegate
 
 Verify the live parent, acceptance, repository ownership, issue/PR graph,
-dependencies, existing work, and granted external operations. Exact repository
-ownership belongs in the plan and every task packet. Existing dirty worktrees,
-bound deliveries, and foreign sessions remain external until their owner hands
-them off through an applicable supported protocol.
+dependencies, existing work, and granted external operations. Reconcile native
+issue relationships and prose. Mark foreign or uncertain work as external; do
+not assign it to a new writer.
 
-For a new project, keep a compact private milestone plan and coordinate ordinary
-Git ownership from live repository and PR evidence. Do not initialize the
-stateful project helper merely because work spans several issues or a leaf uses
-its own resource protocol. Resume the helper for an existing stateful project,
-or opt into it for a new project only when its durable scheduler/journal is
-actually useful. Never hand-edit helper state. Neither plan form grants Git
-worktree reuse or external authority; see the protocol for the two routes.
+Keep a compact, durable milestone plan built from live Git and PR evidence,
+somewhere a resumed session can read it (a file or issue comment the owner
+chooses; never one that exposes credentials): goal and acceptance, completed
+artifacts and the revision/environment where their evidence is valid,
+remaining dependencies, exact repository/worktree/path ownership, authority
+limits, and the next runnable action. The plan grants no Git worktree reuse or
+external authority.
 
 Expose all ready, disjoint work up to actual runtime capacity. Keep model-worker
 capacity separate from CPU/GPU/build limits, dependencies, file ownership, and
@@ -67,11 +66,10 @@ makes retry useful. Do not repeatedly poll unchanged state; use a watcher or a
 pending tool call where available.
 
 Treat worker output as provisional. Route findings to the owning worker, then
-run integrated validation and an independent final review. Preserve project
-producer interfaces, tests, and plan schema unless compatibility evidence proves
-a removal safe. Readiness is not merge or deployment authority.
+run integrated validation and an independent final review. Readiness is not
+merge or deployment authority.
 
-At every milestone, leave a compact durable plan containing:
+At every milestone, leave the durable plan with:
 
 - goal and acceptance;
 - completed artifacts and valid evidence, including revision/environment;
@@ -82,10 +80,4 @@ At every milestone, leave a compact durable plan containing:
 Refresh evidence after relevant base, head, dependency, environment, or graph
 changes. Close the parent only with explicit closure authority and current
 criterion-by-criterion terminal evidence. Otherwise report exact remaining
-actions, owners, recovery coordinates, and runnable lanes without claiming the
-project complete.
-
-Existing bound deliveries retain their accepted reconnect and resource gates.
-For an unchanged retained issue target, use the issue-delivery ledger's public
-`revalidate-current-targets-cas` proof; project scheduling does not replace live
-lease, worktree, actor, or resource checks.
+actions, owners, and runnable lanes without claiming the project complete.

@@ -25,19 +25,12 @@ APIs, and `protocol/` supplies command identities. `editor/` packages an externa
 Gridarta build; it is not another native game target. Content, sound, and resources
 have separate owners.
 
-Use one owned monorepo worktree for coordinated Classic component changes. Resolve
-a full, isolated profile derived from `classic` through the workspace's current
-profile/worktree procedure. All Classic roles must select the same physical root;
-retain the other required providers. Inspect the selection from the wrapper root:
-
-```sh
-./atrinik profile show PROFILE --json
-./atrinik topology show PROFILE
-```
-
-Replace `PROFILE` with that concrete profile. Do not default to the replacement
-stack or solve dependency drift by copying code between modules. Existing delivery
-bindings, build-plan fencing, and resource ownership checks remain in force.
+Use one owned `classic` worktree (`git worktree add`) for coordinated Classic
+component changes; never edit a dirty primary checkout or treat a module
+directory as its own repository. Each worktree keeps its own `build/` tree. Do
+not default to the replacement stack or solve dependency drift by copying code
+between modules. Other tasks' worktrees, build directories, and running
+processes stay theirs.
 
 ## Implement against the relevant contract
 
@@ -77,20 +70,38 @@ error and cleanup paths. For substantial native logic, run the module's document
 coverage procedure and applicable sanitizer checks. Fix new compiler warnings and
 sanitizer findings; a build that emits them is not adequate validation.
 
-Run wrapper builds from the wrapper root for the affected dependency closure.
-For a shared library change this normally includes all three commands:
+Build and test from the Classic root with the root CMake presets inside the
+digest-pinned `classic-build` image that `.github/workflows/check.yml` names as
+`CLASSIC_LINUX_IMAGE`; the host needs only Docker and Python 3. The integrated
+preset configures protocol and libatrinik once and links server and client to
+them, so one build covers a shared API's consumers. Classic's `README.md`
+(Building) is authoritative if it differs from this recipe:
 
-```sh
-./atrinik build libatrinik --profile PROFILE --test
-./atrinik build server --profile PROFILE --test
-./atrinik build client --profile PROFILE --test
+```bash
+python3 client/tools/dependencies.py sync --root client
+python3 server/tools/dependencies.py sync --root server
+IMAGE="$(sed -n 's/^  CLASSIC_LINUX_IMAGE: //p' .github/workflows/check.yml)"
+docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp/home \
+  --volume "$PWD:/workspace" --workdir /workspace "$IMAGE" bash -c '
+    set -euo pipefail
+    tools/ci/prepare_gpu_shaders.sh /workspace build/downloads build/gpu-shaders
+    cmake --preset linux-debug -DATRINIK_GPU_SHADER_DIRECTORY=/workspace/build/gpu-shaders \
+      -DCMAKE_TOOLCHAIN_FILE=/workspace/cmake/toolchains/llvm.cmake
+    cmake --build --preset linux-debug
+    ctest --preset linux-debug --output-on-failure
+  '
 ```
 
-Use current wrapper build planning/fencing where required. A client-only change
-need not rebuild unrelated server logic; a shared API or protocol change must
-include its consumers. Run additional standalone, install/export, dependency, or
-packaging checks required by the touched module. Follow current CPU-worker/cache
-isolation rules for application builds.
+The dependency sync fetches the locked content, resources, and sound the
+server tests need; rerun it after a lock changes. Server tests that create
+private state refuse group- or world-writable parent directories: on a host
+with a `002` umask, run `chmod g-w` on the checkout and its parents first.
+Narrow a rerun with `ctest --preset linux-debug -R PATTERN`, but report the
+full suite result for the final head. Use the `linux-coverage` or
+`linux-sanitizers` preset for substantial native logic. Run additional
+standalone, install/export, dependency, or packaging checks the touched module
+requires; the component presets in `client/`, `server/`, and `libatrinik/` are
+the standalone and installed-consumer paths.
 
 For editor packaging, use its local `AGENTS.md`: syntax and ShellCheck, then a
 disposable Gridarta fixture to verify Gradle failure propagation, expected JAR,
@@ -109,7 +120,7 @@ python3 tools/verify_import_history.py
 git diff --check
 ```
 
-Report changed behavior, selected worktree/profile, tests and observations,
+Report changed behavior, the worktree and revision, tests and observations,
 remaining limitations, and owned-resource cleanup. Refresh local guidance when
 ownership or supported interfaces change. Respect Classic's source license and
 attribution; this MIT skill does not relicense the code it helps maintain.
